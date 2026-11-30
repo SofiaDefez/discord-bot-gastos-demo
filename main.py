@@ -4,10 +4,10 @@ from discord.ext import commands
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
 from datetime import datetime
-# --- 1. CONFIGURACIÓN (Tus datos van acá) ---
+# --- 1. CONFIGURACIÓN  ---
 import os
 from dotenv import load_dotenv
-# Cargamos el archivo .env
+# Carga archivo .env
 load_dotenv()
 # Traemos los datos
 TOKEN_DISCORD = os.getenv('DISCORD_TOKEN')
@@ -33,7 +33,7 @@ async def on_ready():
     print(f'✅ Bot conectado como: {bot.user.name}')
     print('------')
 # --- 4. EL COMANDO DE GASTOS (Actualizado con puntos) ---
-# Reemplaza tu comando anterior por este:
+
 @bot.tree.command(name="gasto", description="Registrar un nuevo gasto en el Sheets")
 @app_commands.describe(
     monto="Monto del gasto (podés usar comas)",
@@ -60,7 +60,7 @@ async def gasto(interaction: discord.Interaction, monto: str, categoria: app_com
         await interaction.response.send_message(f"❌ '{monto}' no es un número válido.", ephemeral=True)
 @bot.command()
 async def sync(ctx):
-    # 1. Limpiamos cualquier comando viejo
+    # 1. Limpiamos comando viejo
     bot.tree.clear_commands(guild=ctx.guild)
     
     # 2. Copiamos los comandos globales a este servidor específico
